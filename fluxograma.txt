@@ -1,0 +1,51 @@
+                 ┌──────────────────────┐
+                 │        INPE          │
+                 │  Focos de calor      │        https://terrabrasilis.dpi.inpe.br/queimadas/portal/
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ INGESTÃO DE DADOS    │         baixa csv 
+                 │ API / arquivos / FTP │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+              ┌─────────────────────────────┐
+              │ PROCESSAMENTO GEOESPACIAL   │
+              │ •  datas          				│
+              │ • coordenadas               │
+              └─────────────┬───────────────┘
+                            │
+                            ▼
+              ┌─────────────────────────────┐
+              │ BANCO GEOESPACIAL                      │
+              │ PostgreSQL + PostGIS                   │
+              └──────┬───────────┬──────────┘
+                         │           │
+          ┌──────────┘           └──────────┐
+          ▼                                 ▼ SATELITE
+┌───────────────────┐             ┌────────────────────┐
+│ foco → prioridade mais recentes 		  │ área afetada              │
+│ foco → bombeiro           │            │ evolução                  │
+│ foco → notificação        │            │ severidade                │
+└─────────┬─────────┘             └─────────┬──────────┘
+              │                                		        │
+              └──────────────┬──────────────────┘
+                         ▼
+              ┌──────────────────────┐
+              │        API           │
+              │ REST / WebSocket     │
+              └──────────┬───────────┘
+                         │
+                         ▼
+              ┌──────────────────────┐
+              │       WebGIS         │
+              │ mapa + alertas       │
+              └──────────┬───────────┘
+                         │
+              ┌──────────┴───────────┐
+              ▼                      ▼
+       ┌─────────────┐       ┌──────────────┐
+       │ Bombeiros   │       │ Gestores     │
+       │ alerta      │       │ painel       │
+       └─────────────┘       └──────────────┘
